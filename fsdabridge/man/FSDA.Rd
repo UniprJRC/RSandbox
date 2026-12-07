@@ -20,6 +20,7 @@ One object = one MATLAB session with FSDA on its path.
     \item \href{#method-FSDA-levfwdplot}{\code{FSDA$levfwdplot()}}
     \item \href{#method-FSDA-resindexplot}{\code{FSDA$resindexplot()}}
     \item \href{#method-FSDA-spmplot}{\code{FSDA$spmplot()}}
+    \item \href{#method-FSDA-yXplot}{\code{FSDA$yXplot()}}
     \item \href{#method-FSDA-wait_for_plot}{\code{FSDA$wait_for_plot()}}
     \item \href{#method-FSDA-close}{\code{FSDA$close()}}
     \item \href{#method-FSDA-clone}{\code{FSDA$clone()}}
@@ -290,7 +291,13 @@ outliers, \code{mdr} the minimum deletion residual monitoring).
   nameX = NULL,
   namey = NULL,
   msg = NULL,
-  tag = NULL
+  tag = NULL,
+  standard = NULL,
+  fground = NULL,
+  bground = NULL,
+  databrush = NULL,
+  corres = NULL,
+  movieLength = NULL
 )}
     \if{html}{\out{</div>}}
   }
@@ -305,6 +312,16 @@ when \code{datatooltip} is on).}
       \item{\code{namey}}{Label of the response.}
       \item{\code{msg}}{Display the options used.}
       \item{\code{tag}}{Plot tag. FSDA default: \code{"pl_resfwd"}.}
+      \item{\code{standard}}{Appearance of the plot: axis limits, labels and their
+font size, colour of the lines (list, as in FSDA \code{resfwdplot}).}
+      \item{\code{fground}}{Trajectories in the foreground (list).}
+      \item{\code{bground}}{Trajectories in the background (list).}
+      \item{\code{databrush}}{Interactive mouse brushing: a scalar or a list with
+the options of FSDA \code{selectdataFS}, e.g.
+\code{list(selectionmode = "Rect", persist = "on")}.}
+      \item{\code{corres}}{\code{TRUE} adds a 3 panel plot with the correlations of
+adjacent residuals.}
+      \item{\code{movieLength}}{Length of the movie, in seconds.}
     }
     \if{html}{\out{</div>}}
   }
@@ -540,6 +557,59 @@ FSDA default: \code{"hist"}.}
       \item{\code{colorBackground}}{Colour the background of each scatter.}
       \item{\code{typespm}}{Type of scatterplot matrix. FSDA default: \code{"full"}.}
       \item{\code{order}}{Order of the variables in the matrix.}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Invisibly \code{NULL}.
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-FSDA-yXplot"></a>}}
+\if{latex}{\out{\hypertarget{method-FSDA-yXplot}{}}}
+\subsection{\code{FSDA$yXplot()}}{
+  Scatterplots of the response y against each variable of X
+(FSDA \code{yXplot}). Produces a MATLAB figure.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{FSDA$yXplot(
+  y,
+  X,
+  group = NULL,
+  plo = NULL,
+  subsize = NULL,
+  selstep = NULL,
+  selunit = NULL,
+  tag = NULL,
+  namey = NULL,
+  nameX = NULL,
+  xlimx = NULL,
+  ylimy = NULL,
+  datatooltip = NULL,
+  databrush = NULL
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{y}}{Response variable, vector with n elements.}
+      \item{\code{X}}{Explanatory variables, matrix n x p.}
+      \item{\code{group}}{Grouping variable, vector with n elements. It decides the
+marker and the colour of each point.}
+      \item{\code{plo}}{Names, labels, colours and marker types: \code{1} to show the
+names, or a list with the fields described in FSDA \code{yXplot}.}
+      \item{\code{subsize}}{x axis control in \code{resfwdplot} (used when brushing).}
+      \item{\code{selstep}}{Position of the labels of brushed units in \code{resfwdplot}.}
+      \item{\code{selunit}}{Unit labelling.}
+      \item{\code{tag}}{Plot tag. FSDA default: \code{"pl_yX"}.}
+      \item{\code{namey}}{Label of the response.}
+      \item{\code{nameX}}{Labels of the predictors, one per column of X.}
+      \item{\code{xlimx}}{Two-element vector, min and max of the x axis.}
+      \item{\code{ylimy}}{Two-element vector, min and max of the y axis.}
+      \item{\code{datatooltip}}{Interactive clicking on the plot.}
+      \item{\code{databrush}}{Interactive mouse brushing.}
     }
     \if{html}{\out{</div>}}
   }

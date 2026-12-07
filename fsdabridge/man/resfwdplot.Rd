@@ -18,6 +18,22 @@ when \code{datatooltip} is on).}
 \item{msg}{Display the options used.}
 
 \item{tag}{Plot tag. FSDA default: \code{"pl_resfwd"}.}
+
+\item{standard}{Appearance of the plot: axis limits, labels and their
+font size, colour of the lines (list, as in FSDA \code{resfwdplot}).}
+
+\item{fground}{Trajectories in the foreground (list).}
+
+\item{bground}{Trajectories in the background (list).}
+
+\item{databrush}{Interactive mouse brushing: a scalar or a list with
+the options of FSDA \code{selectdataFS}, e.g.
+\code{list(selectionmode = "Rect", persist = "on")}.}
+
+\item{corres}{\code{TRUE} adds a 3 panel plot with the correlations of
+adjacent residuals.}
+
+\item{movieLength}{Length of the movie, in seconds.}
 }
 \value{
 Invisibly \code{NULL}.

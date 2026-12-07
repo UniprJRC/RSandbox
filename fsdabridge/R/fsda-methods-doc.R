@@ -122,6 +122,16 @@ NULL
 #' @param namey Label of the response.
 #' @param msg Display the options used.
 #' @param tag Plot tag. FSDA default: `"pl_resfwd"`.
+#' @param standard Appearance of the plot: axis limits, labels and their
+#'   font size, colour of the lines (list, as in FSDA `resfwdplot`).
+#' @param fground Trajectories in the foreground (list).
+#' @param bground Trajectories in the background (list).
+#' @param databrush Interactive mouse brushing: a scalar or a list with
+#'   the options of FSDA `selectdataFS`, e.g.
+#'   `list(selectionmode = "Rect", persist = "on")`.
+#' @param corres `TRUE` adds a 3 panel plot with the correlations of
+#'   adjacent residuals.
+#' @param movieLength Length of the movie, in seconds.
 #' @return Invisibly `NULL`.
 #' @name resfwdplot
 #' @usage NULL
@@ -241,5 +251,32 @@ NULL
 #' @param order Order of the variables in the matrix.
 #' @return Invisibly `NULL`.
 #' @name spmplot
+#' @usage NULL
+NULL
+
+#' Scatterplots of y against each variable of X (FSDA `yXplot`)
+#'
+#' Called as `fsda$yXplot(...)` on an [FSDA] object; documented here
+#' separately so `?yXplot` also finds it. See `?FSDA` for the full
+#' argument list. Produces a MATLAB figure and returns nothing.
+#'
+#' @param y Response variable, vector with n elements.
+#' @param X Explanatory variables, matrix n x p.
+#' @param group Grouping variable, vector with n elements. It decides the
+#'   marker and the colour of each point.
+#' @param plo Names, labels, colours and marker types: `1` to show the
+#'   names, or a list with the fields described in FSDA `yXplot`.
+#' @param subsize x axis control in `resfwdplot` (used when brushing).
+#' @param selstep Position of the labels of brushed units in `resfwdplot`.
+#' @param selunit Unit labelling.
+#' @param tag Plot tag. FSDA default: `"pl_yX"`.
+#' @param namey Label of the response.
+#' @param nameX Labels of the predictors, one per column of X.
+#' @param xlimx Two-element vector, min and max of the x axis.
+#' @param ylimy Two-element vector, min and max of the y axis.
+#' @param datatooltip Interactive clicking on the plot.
+#' @param databrush Interactive mouse brushing.
+#' @return Invisibly `NULL`.
+#' @name yXplot
 #' @usage NULL
 NULL

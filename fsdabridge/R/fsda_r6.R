@@ -172,14 +172,28 @@ FSDA = R6::R6Class("FSDA",
     #' @param namey Label of the response.
     #' @param msg Display the options used.
     #' @param tag Plot tag. FSDA default: `"pl_resfwd"`.
+    #' @param standard Appearance of the plot: axis limits, labels and their
+    #'   font size, colour of the lines (list, as in FSDA `resfwdplot`).
+    #' @param fground Trajectories in the foreground (list).
+    #' @param bground Trajectories in the background (list).
+    #' @param databrush Interactive mouse brushing: a scalar or a list with
+    #'   the options of FSDA `selectdataFS`, e.g.
+    #'   `list(selectionmode = "Rect", persist = "on")`.
+    #' @param corres `TRUE` adds a 3 panel plot with the correlations of
+    #'   adjacent residuals.
+    #' @param movieLength Length of the movie, in seconds.
     #' @return Invisibly `NULL`.
     resfwdplot = function(out, datatooltip = NULL, label = NULL, nameX = NULL,
-                          namey = NULL, msg = NULL, tag = NULL) {
+                          namey = NULL, msg = NULL, tag = NULL, standard = NULL,
+                          fground = NULL, bground = NULL, databrush = NULL,
+                          corres = NULL, movieLength = NULL) {
       # nargout = 0: the plot is the result; resfwdplot's own output (plot
       # options) is not worth marshalling back.
       self$call("resfwdplot", out, datatooltip = datatooltip, label = label,
                 nameX = nameX, namey = namey, msg = msg, tag = tag,
-                nargout = 0)
+                standard = standard, fground = fground, bground = bground,
+                databrush = databrush, corres = corres,
+                movieLength = movieLength, nargout = 0)
       # The engine doesn't auto-flush MATLAB's graphics queue, so without
       # this the figure window opens but stays blank until something else
       # happens to trigger a drawnow.
@@ -330,6 +344,37 @@ FSDA = R6::R6Class("FSDA",
                 overlay = overlay, undock = undock,
                 colorBackground = colorBackground, typespm = typespm,
                 order = order, nargout = 0)
+      render_figures(private$h)
+      invisible(NULL)
+    },
+
+    #' @description Scatterplots of the response y against each variable of X
+    #'   (FSDA `yXplot`). Produces a MATLAB figure.
+    #' @param y Response variable, vector with n elements.
+    #' @param X Explanatory variables, matrix n x p.
+    #' @param group Grouping variable, vector with n elements. It decides the
+    #'   marker and the colour of each point.
+    #' @param plo Names, labels, colours and marker types: `1` to show the
+    #'   names, or a list with the fields described in FSDA `yXplot`.
+    #' @param subsize x axis control in `resfwdplot` (used when brushing).
+    #' @param selstep Position of the labels of brushed units in `resfwdplot`.
+    #' @param selunit Unit labelling.
+    #' @param tag Plot tag. FSDA default: `"pl_yX"`.
+    #' @param namey Label of the response.
+    #' @param nameX Labels of the predictors, one per column of X.
+    #' @param xlimx Two-element vector, min and max of the x axis.
+    #' @param ylimy Two-element vector, min and max of the y axis.
+    #' @param datatooltip Interactive clicking on the plot.
+    #' @param databrush Interactive mouse brushing.
+    #' @return Invisibly `NULL`.
+    yXplot = function(y, X, group = NULL, plo = NULL, subsize = NULL,
+                      selstep = NULL, selunit = NULL, tag = NULL,
+                      namey = NULL, nameX = NULL, xlimx = NULL, ylimy = NULL,
+                      datatooltip = NULL, databrush = NULL) {
+      self$call("yXplot", y, X, group = group, plo = plo, subsize = subsize,
+                selstep = selstep, selunit = selunit, tag = tag, namey = namey,
+                nameX = nameX, xlimx = xlimx, ylimy = ylimy,
+                datatooltip = datatooltip, databrush = databrush, nargout = 0)
       render_figures(private$h)
       invisible(NULL)
     },
