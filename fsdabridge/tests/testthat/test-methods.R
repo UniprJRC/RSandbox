@@ -44,3 +44,77 @@ test_that("resfwdplot: standard, fground and corres options are accepted", {
   expect_no_error(f$resfwdplot(out, fground = list(flabstep = 10), tag = "t_fg"))
   expect_no_error(f$resfwdplot(out, corres = TRUE, tag = "t_corres"))
 })
+
+test_that("mcd: returns the raw MCD structure", {
+  L = live_fsda(); f = L$fsda
+  Y = L$data[, 2:4]
+  f$eval_m("Y = hprice(:,2:4); rng(1)", nargout = 0)
+  out = f$mcd(Y, nsamp = 100, plots = 0, msg = 0)
+  f$eval_m("rng(1)", nargout = 0)
+  expect_matches_matlab(f, out, "mcd(Y, 'nsamp', 100, 'plots', 0, 'msg', 0)")
+})
+
+test_that("FSM: returns the multivariate forward-search result", {
+  L = live_fsda(); f = L$fsda
+  # columns 1:3: FSM itself fails in MATLAB on hprice(:,2:4)
+  Y = L$data[, 1:3]
+  f$eval_m("Y = hprice(:,1:3); rng(1)", nargout = 0)
+  out = f$FSM(Y, plots = 0, msg = 0)
+  f$eval_m("rng(1)", nargout = 0)
+  expect_matches_matlab(f, out, "FSM(Y, 'plots', 0, 'msg', 0)")
+})
+
+test_that("FSMeda: returns exploratory forward-search monitoring", {
+  L = live_fsda(); f = L$fsda
+  Y = L$data[, 2:4]
+  f$eval_m("Y = hprice(:,2:4); rng(1)", nargout = 0)
+  out = f$FSMeda(Y, bsb = 0, plots = 0, msg = 0)
+  f$eval_m("rng(1)", nargout = 0)
+  # FSMeda returns a plain matrix, not a list: compare it directly
+  expect_equal(out, f$eval_m("FSMeda(Y, 0, 'plots', 0, 'msg', 0)"))
+})
+
+test_that("Smult: returns the multivariate S-estimator structure", {
+  L = live_fsda(); f = L$fsda
+  Y = L$data[, 2:4]
+  f$eval_m("Y = hprice(:,2:4); rng(1)", nargout = 0)
+  out = f$Smult(Y, nsamp = 100, plots = 0, msg = 0)
+  f$eval_m("rng(1)", nargout = 0)
+  expect_matches_matlab(f, out, "Smult(Y, 'nsamp', 100, 'plots', 0, 'msg', 0)")
+})
+
+test_that("MMmult: returns the multivariate MM-estimator structure", {
+  L = live_fsda(); f = L$fsda
+  Y = L$data[, 2:4]
+  f$eval_m("Y = hprice(:,2:4); rng(1)", nargout = 0)
+  out = f$MMmult(Y, Snsamp = 100, plots = 0, Smsg = 0)
+  f$eval_m("rng(1)", nargout = 0)
+  expect_matches_matlab(f, out, "MMmult(Y, 'Snsamp', 100, 'plots', 0, 'Smsg', 0)")
+})
+
+test_that("mve: returns the raw MVE structure", {
+  L = live_fsda(); f = L$fsda
+  Y = L$data[, 2:4]
+  f$eval_m("Y = hprice(:,2:4); rng(1)", nargout = 0)
+  out = f$mve(Y, nsamp = 100, plots = 0, msg = 0)
+  f$eval_m("rng(1)", nargout = 0)
+  expect_matches_matlab(f, out, "mve(Y, 'nsamp', 100, 'plots', 0, 'msg', 0)")
+})
+
+test_that("pcaFS: returns the PCA result structure without launching the app", {
+  L = live_fsda(); f = L$fsda
+  Y = L$data[, 2:4]
+  f$eval_m("Y = hprice(:,2:4);", nargout = 0)
+  out = f$pcaFS(Y, biplot = 0, plots = 0, dispresults = FALSE)
+  expect_matches_matlab(f, out, "pcaFS(Y, 'biplot', 0, 'plots', 0, 'dispresults', false)")
+})
+
+test_that("FSMmmd: returns the minimum Mahalanobis-distance monitoring matrix", {
+  L = live_fsda(); f = L$fsda
+  Y = L$data[, 2:4]
+  f$eval_m("Y = hprice(:,2:4); rng(1)", nargout = 0)
+  out = f$FSMmmd(Y, bsb = 0, plots = 0, msg = 0)
+  f$eval_m("rng(1)", nargout = 0)
+  expected = f$eval_m("FSMmmd(Y, 0, 'plots', 0, 'msg', 0)")
+  expect_equal(out, expected, tolerance = 1e-9)
+})
