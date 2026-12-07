@@ -69,3 +69,14 @@ Some functions are harder than others. If one is stuck, say so early and we swap
 ## 5. Keep in mind
 
 Tests and examples should not fail when MATLAB is not installed.
+
+## 6. Known issue: vectors and columns
+
+Some MATLAB functions need a **column** (e.g. `beta0` in `regressB`). A plain R vector can fail with a MATLAB error:
+
+```r
+f$regressB(y, X, beta0 = rep(0, 5))          # error
+f$regressB(y, X, beta0 = matrix(0, 5, 1))    # works
+```
+
+The cause is in the engine, which is shared by all languages, so it will be fixed upstream. Until then, pass a one-column matrix with `matrix(x, ncol = 1)`. Do not patch it inside the R method.
